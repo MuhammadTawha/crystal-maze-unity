@@ -10,7 +10,7 @@ public class PlayerController : MonoBehaviour
 
     [Header("Movement")]
     public float moveSpeed = 6f;
-    public float jumpForce = 6f;
+    public float jumpForce = 5f;             // jump stays lower than the 1.6 m walls
     public float groundCheckDistance = 1.0f; // how far below the player we look for the floor
 
     [Header("Getting Hurt")]
