@@ -28,6 +28,13 @@ public class GuardRobot : MonoBehaviour
 
     void Start()
     {
+        // Safety check: a robot without patrol points can't move.
+        if (patrolPoints == null || patrolPoints.Length == 0)
+        {
+            Debug.LogWarning(name + " has no patrol points!");
+            enabled = false;
+            return;
+        }
         agent = GetComponent<NavMeshAgent>();
         audioSource = GetComponent<AudioSource>();
         player = GameObject.FindGameObjectWithTag("Player").transform;
