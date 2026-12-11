@@ -8,7 +8,15 @@ public class SceneLoader : MonoBehaviour
     public void PlayGame()
     {
         Time.timeScale = 1f; // un-pause in case we came from the pause menu
-        SceneManager.LoadScene("Gameplay");
+        SceneManager.LoadScene("Level1"); // a new game always starts at level 1
+    }
+
+    // Used by "Try Again" on the Game Over screen: reloads the level the player lost on.
+    public void RetryLevel()
+    {
+        Time.timeScale = 1f;
+        string level = PlayerPrefs.GetString("LastLevelScene", "Level1");
+        SceneManager.LoadScene(level);
     }
 
     public void LoadMainMenu()

@@ -133,7 +133,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 109263210657835198, guid: 7d5c1ba83457d4c558ace227ceb5ac98, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 0.8
+      value: 1.1
       objectReference: {fileID: 0}
     - target: {fileID: 109263210657835198, guid: 7d5c1ba83457d4c558ace227ceb5ac98, type: 3}
       propertyPath: m_LocalPosition.z
@@ -916,7 +916,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 109263210657835198, guid: 7d5c1ba83457d4c558ace227ceb5ac98, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 0.8
+      value: 1.1
       objectReference: {fileID: 0}
     - target: {fileID: 109263210657835198, guid: 7d5c1ba83457d4c558ace227ceb5ac98, type: 3}
       propertyPath: m_LocalPosition.z
@@ -1361,7 +1361,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 109263210657835198, guid: 7d5c1ba83457d4c558ace227ceb5ac98, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 0.8
+      value: 1.1
       objectReference: {fileID: 0}
     - target: {fileID: 109263210657835198, guid: 7d5c1ba83457d4c558ace227ceb5ac98, type: 3}
       propertyPath: m_LocalPosition.z
@@ -1423,7 +1423,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 109263210657835198, guid: 7d5c1ba83457d4c558ace227ceb5ac98, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 0.8
+      value: 1.1
       objectReference: {fileID: 0}
     - target: {fileID: 109263210657835198, guid: 7d5c1ba83457d4c558ace227ceb5ac98, type: 3}
       propertyPath: m_LocalPosition.z
@@ -1928,7 +1928,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 109263210657835198, guid: 7d5c1ba83457d4c558ace227ceb5ac98, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 0.8
+      value: 1.1
       objectReference: {fileID: 0}
     - target: {fileID: 109263210657835198, guid: 7d5c1ba83457d4c558ace227ceb5ac98, type: 3}
       propertyPath: m_LocalPosition.z
@@ -2297,7 +2297,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 109263210657835198, guid: 7d5c1ba83457d4c558ace227ceb5ac98, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 0.8
+      value: 1.1
       objectReference: {fileID: 0}
     - target: {fileID: 109263210657835198, guid: 7d5c1ba83457d4c558ace227ceb5ac98, type: 3}
       propertyPath: m_LocalPosition.z
@@ -3172,7 +3172,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 109263210657835198, guid: 7d5c1ba83457d4c558ace227ceb5ac98, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 0.8
+      value: 1.1
       objectReference: {fileID: 0}
     - target: {fileID: 109263210657835198, guid: 7d5c1ba83457d4c558ace227ceb5ac98, type: 3}
       propertyPath: m_LocalPosition.z
@@ -3371,7 +3371,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 109263210657835198, guid: 7d5c1ba83457d4c558ace227ceb5ac98, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 0.8
+      value: 1.1
       objectReference: {fileID: 0}
     - target: {fileID: 109263210657835198, guid: 7d5c1ba83457d4c558ace227ceb5ac98, type: 3}
       propertyPath: m_LocalPosition.z
@@ -3476,16 +3476,17 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: '<b>Goal:</b> collect all 3 crystals to open the exit gate, then escape
-    before time runs out.
+  m_text: '<b>Goal:</b> escape all 3 levels. In each level collect every crystal
+    to open the exit gate, then escape before time runs out.
 
 
-    <b>Move:</b> W A S D / Arrow keys        <b>Jump:</b>
-    Space        <b>Pause:</b> Esc
+    <b>Move:</b> W
+    A S D / Arrow keys        <b>Jump:</b> Space        <b>Pause:</b> Esc
 
 
-    <b>Guard robots</b> patrol the maze. If
-    they see you, their eye turns red and they chase you. Touching one costs a heart.
+    <b>Guard
+    robots</b> patrol the maze. If they see you, their eye turns red and they chase
+    you. Touching one costs a heart. They get faster every level.
 
 
     <b>Spike
@@ -3932,7 +3933,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 109263210657835198, guid: 7d5c1ba83457d4c558ace227ceb5ac98, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 0.8
+      value: 1.1
       objectReference: {fileID: 0}
     - target: {fileID: 109263210657835198, guid: 7d5c1ba83457d4c558ace227ceb5ac98, type: 3}
       propertyPath: m_LocalPosition.z

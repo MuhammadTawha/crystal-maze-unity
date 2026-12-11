@@ -3,13 +3,19 @@ using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 using TMPro;
 
-// The "brain" of the Gameplay scene.
+// The "brain" of each level scene (Level1, Level2, Level3).
 // Tracks crystals, health and the countdown timer, updates the UI,
 // opens the exit gate, and decides when the player WINS or LOSES.
+// Every level has its own GameManager, so each level can have its own rules.
 public class GameManager : MonoBehaviour
 {
     // static = shared by the class, so any script can write GameManager.instance.LoseHealth()
     public static GameManager instance;
+
+    [Header("Level")]
+    public int levelNumber = 1;
+    public int totalLevels = 3;
+    public string nextLevel = "Level2"; // scene to load after this level. Leave EMPTY on the last level.
 
     [Header("Game Rules")]
     public int totalCrystals = 3;
@@ -23,6 +29,7 @@ public class GameManager : MonoBehaviour
     [Header("UI (drag from the Canvas)")]
     public TMP_Text crystalText;
     public TMP_Text timerText;
+    public TMP_Text levelText;
     public Image[] hearts;          // one heart image per possible health point
     public GameObject messagePanel;
     public TMP_Text messageText;
@@ -45,8 +52,19 @@ public class GameManager : MonoBehaviour
         health = startHealth;
         timeLeft = timeLimit;
         Time.timeScale = 1f;
+
+        // Remember which level we are on, so "Try Again" on the Game Over screen can reload it.
+        PlayerPrefs.SetString("LastLevelScene", SceneManager.GetActiveScene().name);
+
+        // Level 1 starts a new run, so the total time starts again from 0.
+        if (levelNumber == 1)
+        {
+            PlayerPrefs.SetFloat("TotalTime", 0f);
+        }
+
+        levelText.text = "LEVEL " + levelNumber + " / " + totalLevels;
         UpdateUI();
-        ShowMessage("Find " + totalCrystals + " crystals to open the exit!");
+        ShowMessage("Level " + levelNumber + ": find " + totalCrystals + " crystals to open the exit!");
     }
 
     void Update()
@@ -114,8 +132,19 @@ public class GameManager : MonoBehaviour
     public void WinGame()
     {
         if (gameEnded) return;
-        ShowMessage("You escaped!");
-        EndGame("Victory");
+
+        if (nextLevel == "")
+        {
+            // This was the last level: the player has won the whole game.
+            ShowMessage("You escaped!");
+            EndGame("Victory");
+        }
+        else
+        {
+            // Go on to the next level.
+            ShowMessage("Level " + levelNumber + " complete!");
+            EndGame(nextLevel);
+        }
     }
 
     void UpdateUI()
@@ -153,19 +182,24 @@ public class GameManager : MonoBehaviour
         if (gameEnded) return;
         gameEnded = true;
 
-        // Save the results so the GameOver / Victory scene can show them.
+        // Add the time spent in this level to the total time of the run.
         float timeUsed = timeLimit - timeLeft;
+        float totalTime = PlayerPrefs.GetFloat("TotalTime", 0f) + timeUsed;
+
+        // Save the results so the GameOver / Victory scene can show them.
+        PlayerPrefs.SetFloat("TotalTime", totalTime);
+        PlayerPrefs.SetInt("LevelReached", levelNumber);
+        PlayerPrefs.SetInt("TotalLevels", totalLevels);
         PlayerPrefs.SetInt("LastCrystals", crystals);
         PlayerPrefs.SetInt("TotalCrystals", totalCrystals);
-        PlayerPrefs.SetFloat("LastTime", timeUsed);
 
-        // Best (fastest) escape time is only saved when the player wins.
+        // Best (fastest) escape time is only saved when the player finishes ALL levels.
         if (sceneToLoad == "Victory")
         {
             float best = PlayerPrefs.GetFloat("BestTime", 0f);
-            if (best == 0f || timeUsed < best)
+            if (best == 0f || totalTime < best)
             {
-                PlayerPrefs.SetFloat("BestTime", timeUsed);
+                PlayerPrefs.SetFloat("BestTime", totalTime);
             }
         }
         PlayerPrefs.Save();
