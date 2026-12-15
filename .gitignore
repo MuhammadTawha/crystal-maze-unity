@@ -53,3 +53,10 @@ Docs/VivaGuide.md
 Docs/LinkedInPost.md
 Docs/GitTeamGuide.md
 Docs/*.docx
+
+# ---- Local only ----
+Docs/FeedbackForm_AppsScript.gs
+Docs/~$*
+Assets/_Recovery/
+Assets/_Recovery.meta
+mono_crash*.json
