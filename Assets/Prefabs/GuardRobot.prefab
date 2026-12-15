@@ -240,12 +240,19 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4510d296ac0b74f9499c8787953abcd4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GuardRobot
-  patrolPoints: []
   patrolSpeed: 2.5
   chaseSpeed: 4.2
+  fleeSpeed: 3.2
   sightRange: 7
+  memoryTime: 0
+  alertRadius: 0
   stunTime: 1.5
+  respawnTime: 10
+  explosionEffect: {fileID: 2168719997197872416, guid: 12f3c6523aae24319ac62a1745d106c3, type: 3}
+  warpEffect: {fileID: 2073437159469290118, guid: da30a583e59c4438bbd37f5f747c8529, type: 3}
+  destroyedSound: {fileID: 8300000, guid: e8a572b76e2364025b52c1c4745d3009, type: 3}
   eyeLight: {fileID: 850088629662165415}
+  bodyRenderer: {fileID: 1514356292530172369}
   alertSound: {fileID: 8300000, guid: d2b26081e6fb043c4b8c59e000945fd4, type: 3}
 --- !u!1 &1002518558367565270
 GameObject:
