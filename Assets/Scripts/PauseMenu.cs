@@ -23,8 +23,8 @@ public class PauseMenu : MonoBehaviour
 
     void Update()
     {
-        // Don't allow pausing once the level has ended (win or lose).
-        if (GameManager.instance != null && GameManager.instance.gameEnded) return;
+        // Safety check: no GameManager means this is not a level scene.
+        if (GameManager.instance == null) return;
         // WasPressedThisFrame() is true only on the frame the key goes down.
         if (pauseAction.action.WasPressedThisFrame())
         {

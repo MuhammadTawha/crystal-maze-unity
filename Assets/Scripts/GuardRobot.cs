@@ -50,10 +50,10 @@ public class GuardRobot : MonoBehaviour
 
     void Start()
     {
-        // Safety check: a robot without patrol points can't move.
-        if (patrolPoints == null || patrolPoints.Length == 0)
+        // Safety check: a robot needs the maze to pick rooms to patrol.
+        if (GameManager.instance == null || GameManager.instance.maze == null)
         {
-            Debug.LogWarning(name + " has no patrol points!");
+            Debug.LogWarning(name + " has no maze to patrol!");
             enabled = false;
             return;
         }
